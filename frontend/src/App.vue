@@ -30,6 +30,10 @@
             <span class="nav-dot"></span>
             勾股定理
           </router-link>
+          <router-link to="/math/congruent-triangles" class="nav-link">
+            <span class="nav-dot"></span>
+            全等三角形判定
+          </router-link>
         </div>
 
         <div class="nav-group">

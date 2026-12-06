@@ -14,7 +14,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">6</div>
+            <div class="stat-num">7</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
@@ -169,6 +169,26 @@
             </div>
             <h3>勾股定理</h3>
             <p>通过面积拼接直观理解 a² + b² = c²，拖动直角边观察斜边与面积关系。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/congruent-triangles" class="scene-card card">
+          <div class="scene-icon geo-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <polygon points="14,46 30,18 46,46" stroke="#4f7df3" stroke-width="2.2" fill="rgba(79,125,243,0.08)"/>
+              <polygon points="20,46 36,18 52,46" stroke="#10b981" stroke-width="2.2" fill="rgba(16,185,129,0.08)"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中几何</span>
+            </div>
+            <h3>全等三角形判定</h3>
+            <p>通过调节边角条件，验证 SSS/SAS/ASA/AAS 判定，理解“什么条件才能确定全等”。</p>
             <div class="scene-footer">
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>
