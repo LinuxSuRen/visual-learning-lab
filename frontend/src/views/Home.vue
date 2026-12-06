@@ -14,7 +14,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">3</div>
+            <div class="stat-num">6</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
@@ -88,6 +88,28 @@
       </div>
 
       <div class="cards">
+        <router-link to="/math/linear" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="10" y1="44" x2="54" y2="44" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="32" y1="10" x2="32" y2="54" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="12" y1="50" x2="52" y2="18" stroke="#4f7df3" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="2.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中函数</span>
+            </div>
+            <h3>一次函数</h3>
+            <p>调节斜率 k 与截距 b，理解直线倾斜、升降、平移与交点的变化规律。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
         <router-link to="/math/parabola" class="scene-card card">
           <div class="scene-icon math-bg">
             <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
@@ -131,6 +153,28 @@
           </div>
         </router-link>
 
+        <router-link to="/math/pythagorean" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <polygon points="18,46 46,46 18,18" stroke="#4f7df3" stroke-width="2.2" fill="rgba(79,125,243,0.08)"/>
+              <rect x="18" y="46" width="10" height="10" stroke="#10b981" stroke-width="1.5" fill="rgba(16,185,129,0.12)"/>
+              <rect x="8" y="18" width="10" height="28" stroke="#4f7df3" stroke-width="1.2" fill="rgba(79,125,243,0.06)"/>
+              <text x="38" y="30" font-size="10" fill="#d97706" font-weight="700">c²</text>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中几何</span>
+            </div>
+            <h3>勾股定理</h3>
+            <p>通过面积拼接直观理解 a² + b² = c²，拖动直角边观察斜边与面积关系。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
         <router-link to="/physics/lens" class="scene-card card">
           <div class="scene-icon phy-bg">
             <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
@@ -149,6 +193,30 @@
             </div>
             <h3>凸透镜成像规律</h3>
             <p>拖动物体位置，实时观察成像的大小、正倒与虚实，掌握“一倍焦距分虚实、二倍焦距分大小”。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/lever" class="scene-card card">
+          <div class="scene-icon phy-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="10" y1="28" x2="54" y2="28" stroke="#b8925f" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="32,28 26,44 38,44" fill="#8a97aa"/>
+              <line x1="18" y1="28" x2="18" y2="16" stroke="#4f7df3" stroke-width="2"/>
+              <line x1="46" y1="28" x2="46" y2="20" stroke="#10b981" stroke-width="2"/>
+              <circle cx="18" cy="14" r="2" fill="#4f7df3"/>
+              <circle cx="46" cy="18" r="2" fill="#10b981"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill physics">物理</span>
+              <span class="scene-tag">初中力学</span>
+            </div>
+            <h3>杠杆平衡</h3>
+            <p>调节力和力臂，验证杠杆平衡条件 F₁L₁ = F₂L₂，理解省力、费力与等臂杠杆。</p>
             <div class="scene-footer">
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>

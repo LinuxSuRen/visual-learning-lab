@@ -14,6 +14,10 @@
           <div class="nav-group-title">
             <span class="nav-icon math-icon">∑</span> 数学
           </div>
+          <router-link to="/math/linear" class="nav-link">
+            <span class="nav-dot"></span>
+            一次函数
+          </router-link>
           <router-link to="/math/parabola" class="nav-link">
             <span class="nav-dot"></span>
             二次函数抛物线
@@ -21,6 +25,10 @@
           <router-link to="/math/geometry" class="nav-link">
             <span class="nav-dot"></span>
             几何图形变换
+          </router-link>
+          <router-link to="/math/pythagorean" class="nav-link">
+            <span class="nav-dot"></span>
+            勾股定理
           </router-link>
         </div>
 
@@ -31,6 +39,10 @@
           <router-link to="/physics/lens" class="nav-link">
             <span class="nav-dot"></span>
             凸透镜成像
+          </router-link>
+          <router-link to="/physics/lever" class="nav-link">
+            <span class="nav-dot"></span>
+            杠杆平衡
           </router-link>
         </div>
 
