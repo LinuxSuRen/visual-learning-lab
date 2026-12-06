@@ -1,0 +1,401 @@
+<template>
+  <div class="home">
+    <section class="hero card">
+      <div class="hero-text">
+        <p class="eyebrow">面向初中理科的开源学习工具</p>
+        <h1>把抽象知识，变成<span class="hl">看得见</span>的过程</h1>
+        <p class="hero-desc">
+          通过交互式图形，直观理解数学、物理中的核心概念。拖动参数、观察变化、建立直觉——
+          让公式和定理不再只是纸上的符号。
+        </p>
+        <div class="hero-actions">
+          <router-link to="/math/parabola" class="btn primary">开始探索</router-link>
+          <a class="btn" href="https://github.com/LinuxSuRen/visual-learning-lab" target="_blank" rel="noreferrer">查看源码</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">互动场景</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">2</div>
+            <div class="stat-label">学科覆盖</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">可调参数</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 420 320" class="hero-svg" aria-label="示意图">
+          <defs>
+            <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#4f7df3;stop-opacity:0.18" />
+              <stop offset="100%" style="stop-color:#7c5cfc;stop-opacity:0.06" />
+            </linearGradient>
+            <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e8edf5" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="420" height="320" rx="16" fill="url(#grid)"/>
+          <rect x="0" y="0" width="420" height="320" rx="16" fill="url(#hg1)"/>
+          <!-- axes -->
+          <line x1="40" y1="200" x2="390" y2="200" stroke="#b8c7de" stroke-width="1.5"/>
+          <line x1="210" y1="30" x2="210" y2="290" stroke="#b8c7de" stroke-width="1.5"/>
+          <polyline points="385,195 390,200 385,205" fill="none" stroke="#b8c7de" stroke-width="1.5"/>
+          <polyline points="205,35 210,30 215,35" fill="none" stroke="#b8c7de" stroke-width="1.5"/>
+          <text x="378" y="218" font-size="13" fill="#8a96a8" font-style="italic">x</text>
+          <text x="220" y="42" font-size="13" fill="#8a96a8" font-style="italic">y</text>
+          <text x="200" y="218" font-size="12" fill="#9aa6b8">O</text>
+          <!-- parabola y = 0.012*(x-210)^2 + 60 => vertex at (210,60) -->
+          <path d="M 70 295 Q 140 95 210 60 Q 280 95 350 295" stroke="#4f7df3" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- fill under parabola area hint -->
+          <path d="M 70 295 Q 140 95 210 60 Q 280 95 350 295 L 350 295 L 70 295 Z" fill="#4f7df3" opacity="0.05"/>
+          <!-- vertex point -->
+          <circle cx="210" cy="60" r="5" fill="#f59e0b"/>
+          <text x="222" y="58" font-size="13" fill="#b45309" font-weight="600">顶点 (0, 2)</text>
+          <!-- symmetric points -->
+          <circle cx="140" cy="119" r="4" fill="#4f7df3"/>
+          <circle cx="280" cy="119" r="4" fill="#4f7df3"/>
+          <line x1="140" y1="119" x2="280" y2="119" stroke="#4f7df3" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+          <text x="108" y="115" font-size="11" fill="#5a7bd8">A(-2,0)</text>
+          <text x="286" y="115" font-size="11" fill="#5a7bd8">B(2,0)</text>
+          <!-- axis of symmetry -->
+          <line x1="210" y1="45" x2="210" y2="280" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+          <text x="216" y="278" font-size="11" fill="#d97706">对称轴 x=0</text>
+          <!-- annotation bubble -->
+          <g transform="translate(292,150)">
+            <rect x="0" y="0" width="112" height="44" rx="10" fill="white" stroke="#e3e8f2" />
+            <text x="12" y="18" font-size="11" fill="#6b7a90">y = -0.5x² + 2</text>
+            <text x="12" y="35" font-size="10" fill="#10b981">向下开口 · a &lt; 0</text>
+          </g>
+          <!-- decorative small lens -->
+          <g transform="translate(72,70)">
+            <ellipse cx="0" cy="0" rx="10" ry="28" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="-30" y1="0" x2="30" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="-18" cy="0" r="2" fill="#f59e0b"/>
+            <text x="-24" y="44" font-size="9" fill="#8a96a8">透镜</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>选择一个场景开始</h2>
+        <p class="muted">每个场景都可以实时调节参数，观察图形与数值的联动变化</p>
+      </div>
+
+      <div class="cards">
+        <router-link to="/math/parabola" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="10" y1="44" x2="54" y2="44" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="32" y1="10" x2="32" y2="54" stroke="#8aa8f5" stroke-width="1.5"/>
+              <path d="M 14 18 Q 32 70 50 18" stroke="#4f7df3" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="44" r="2.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中函数</span>
+            </div>
+            <h3>二次函数抛物线</h3>
+            <p>调节 a、b、c，理解开口方向、顶点、对称轴与零点的关系。支持顶点式与一般式切换。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/geometry" class="scene-card card">
+          <div class="scene-icon geo-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <polygon points="16,46 32,18 48,46" stroke="#7c5cfc" stroke-width="2.2" fill="rgba(124,92,252,0.08)"/>
+              <polygon points="22,46 38,18 54,46" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+              <path d="M 50 24 A 10 10 0 0 1 56 36" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中几何</span>
+            </div>
+            <h3>几何图形变换</h3>
+            <p>探索三角形的平移、旋转、轴对称，直观感受全等变换中图形性质的不变与变化。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/lens" class="scene-card card">
+          <div class="scene-icon phy-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="6" y1="32" x2="58" y2="32" stroke="#9ac8b4" stroke-width="1.5"/>
+              <ellipse cx="32" cy="32" rx="8" ry="20" stroke="#10b981" stroke-width="2" fill="rgba(16,185,129,0.08)"/>
+              <path d="M 10 18 L 32 18 L 54 46" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+              <path d="M 10 18 L 32 46 L 54 46" stroke="#f59e0b" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <circle cx="14" cy="32" r="2" fill="#4f7df3"/>
+              <circle cx="50" cy="32" r="2" fill="#4f7df3"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill physics">物理</span>
+              <span class="scene-tag">初中光学</span>
+            </div>
+            <h3>凸透镜成像规律</h3>
+            <p>拖动物体位置，实时观察成像的大小、正倒与虚实，掌握“一倍焦距分虚实、二倍焦距分大小”。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+      </div>
+    </section>
+
+    <section class="section roadmap card">
+      <div class="roadmap-inner">
+        <div>
+          <p class="eyebrow">下一阶段</p>
+          <h2>接入大模型，让解题过程“画”出来</h2>
+          <p class="muted roadmap-desc">
+            未来将支持输入题目，由大模型分析解题思路，并自动生成对应的图形化、可视化讲解步骤，
+            帮助学生真正理解“为什么这么解”。
+          </p>
+        </div>
+        <div class="roadmap-features">
+          <div class="rf-item"><span class="rf-dot"></span>题目解析与步骤拆解</div>
+          <div class="rf-item"><span class="rf-dot"></span>自动生成动态演示</div>
+          <div class="rf-item"><span class="rf-dot"></span>可交互的讲解过程</div>
+          <div class="rf-item"><span class="rf-dot"></span>更多学科与知识点</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.home { display: flex; flex-direction: column; gap: 28px; }
+
+.hero {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+  overflow: hidden;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px 0;
+  letter-spacing: 0.3px;
+}
+.hero h1 {
+  font-size: 36px;
+  line-height: 1.25;
+  margin: 0 0 16px 0;
+  font-weight: 800;
+  color: #1a2540;
+  letter-spacing: -0.5px;
+}
+.hl {
+  color: var(--primary);
+  position: relative;
+}
+.hero-desc {
+  font-size: 16px;
+  color: #5f6f86;
+  line-height: 1.8;
+  margin: 0 0 24px 0;
+  max-width: 560px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.hero-visual {
+  min-width: 0;
+}
+.hero-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #e8ecf4;
+  background: #fbfcfe;
+}
+
+.section-header {
+  margin-bottom: 18px;
+}
+.section-header h2 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a2540;
+}
+.section-header p { margin: 0; font-size: 14px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.scene-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.scene-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(31, 42, 68, 0.1);
+  border-color: #cfd9eb;
+}
+.scene-icon {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+.math-bg { background: linear-gradient(180deg, #f0f5ff 0%, #f8faff 100%); }
+.geo-bg { background: linear-gradient(180deg, #f5f2ff 0%, #faf9ff 100%); }
+.phy-bg { background: linear-gradient(180deg, #effaf6 0%, #f7fcfa 100%); }
+.scene-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.scene-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scene-tag {
+  font-size: 12px;
+  color: #8a96a8;
+}
+.scene-body h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2a44;
+}
+.scene-body p {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7a90;
+  line-height: 1.75;
+  flex: 1;
+}
+.scene-footer {
+  margin-top: 6px;
+}
+.learn-more {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.arrow { transition: transform 0.18s ease; display: inline-block; }
+.scene-card:hover .arrow { transform: translateX(4px); }
+
+.roadmap {
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #f7faff 0%, #f3f6ff 50%, #f6fbf9 100%);
+}
+.roadmap-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: flex-start;
+}
+.roadmap h2 {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a2540;
+}
+.roadmap-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 640px;
+}
+.roadmap-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  flex-shrink: 0;
+  padding-top: 8px;
+}
+.rf-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #4a5872;
+  white-space: nowrap;
+}
+.rf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.rf-item:nth-child(2) .rf-dot { background: #10b981; }
+.rf-item:nth-child(3) .rf-dot { background: #f59e0b; }
+.rf-item:nth-child(4) .rf-dot { background: #7c5cfc; }
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 560px; }
+  .cards { grid-template-columns: 1fr; }
+  .roadmap-inner { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 22px; }
+  .hero h1 { font-size: 28px; }
+  .hero-stats { gap: 20px; }
+  .roadmap { padding: 22px; }
+  .roadmap-features { grid-template-columns: 1fr; }
+}
+</style>

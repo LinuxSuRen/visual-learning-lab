@@ -1,0 +1,23 @@
+# Binaries
+/backend/server
+/backend/bin/
+/*.exe
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Env
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
