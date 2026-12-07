@@ -34,6 +34,14 @@
             <span class="nav-dot"></span>
             全等三角形判定
           </router-link>
+          <router-link to="/math/circle" class="nav-link">
+            <span class="nav-dot"></span>
+            圆与圆周角
+          </router-link>
+          <router-link to="/math/statistics" class="nav-link">
+            <span class="nav-dot"></span>
+            概率统计
+          </router-link>
         </div>
 
         <div class="nav-group">
@@ -48,16 +56,40 @@
             <span class="nav-dot"></span>
             杠杆平衡
           </router-link>
+          <router-link to="/physics/circuit" class="nav-link">
+            <span class="nav-dot"></span>
+            电路与欧姆定律
+          </router-link>
+          <router-link to="/physics/buoyancy" class="nav-link">
+            <span class="nav-dot"></span>
+            浮力与阿基米德原理
+          </router-link>
+          <router-link to="/physics/density-pressure" class="nav-link">
+            <span class="nav-dot"></span>
+            密度与压强
+          </router-link>
         </div>
 
         <div class="nav-group">
           <div class="nav-group-title">
             <span class="nav-icon chem-icon">⌬</span> 化学
           </div>
-          <div class="nav-link disabled">
+          <router-link to="/chemistry/ph" class="nav-link">
             <span class="nav-dot"></span>
-            敬请期待
-          </div>
+            pH 酸碱度与指示剂
+          </router-link>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title"><span class="nav-icon bio-icon">◉</span> 生物</div>
+          <router-link to="/biology/population" class="nav-link"><span class="nav-dot"></span>种群增长</router-link>
+          <router-link to="/biology/photosynthesis" class="nav-link"><span class="nav-dot"></span>光合作用</router-link>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title"><span class="nav-icon geo-icon">◎</span> 地理</div>
+          <router-link to="/geography/climate" class="nav-link"><span class="nav-dot"></span>气候与海拔</router-link>
+          <router-link to="/geography/map-scale" class="nav-link"><span class="nav-dot"></span>地图比例尺</router-link>
         </div>
       </nav>
 
@@ -88,7 +120,7 @@
           </span>
         </div>
         <div class="topbar-right">
-          <span class="topbar-hint">拖动滑块，观察图形变化</span>
+          <GlobalSearch />
         </div>
       </header>
       <div class="content">
@@ -99,6 +131,7 @@
 </template>
 
 <script setup>
+import GlobalSearch from './components/GlobalSearch.vue'
 </script>
 
 <style scoped>
@@ -180,6 +213,8 @@
 .math-icon { background: #e8f0ff; color: #4f7df3; }
 .physics-icon { background: #e9fbf4; color: #10b981; }
 .chem-icon { background: #fff4e5; color: #f59e0b; }
+.bio-icon { background: #edf9e8; color: #4d9f32; }
+.geo-icon { background: #edf7ff; color: #3b82c4; }
 
 .nav-link {
   display: flex;

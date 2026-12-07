@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation :parameters="demoParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -24,7 +25,7 @@
           <svg :viewBox="`0 0 ${W} ${H}`" class="plot">
             <rect x="0" y="0" :width="W" :height="H" fill="#fbfcfe" rx="10"/>
 
-            <g v-if="viewMode === 'squares'" :transform="`translate(${W/2 - (a*scale - b*scale)/2 - 40}, ${H/2 + (a*scale - cLen*scale*0.15)/2 + 20})`">
+            <g v-if="viewMode === 'squares'" :transform="squaresTransform">
               <!-- triangle -->
               <polygon :points="triPoints" fill="rgba(79,125,243,0.12)" stroke="#4f7df3" stroke-width="2.5" stroke-linejoin="round"/>
 
@@ -43,7 +44,7 @@
               <!-- labels on triangle sides -->
               <text :x="aMid.x" :y="aMid.y + 20" font-size="14" fill="#3f6fe0" text-anchor="middle" font-weight="700">a={{ a }}</text>
               <text :x="bMid.x - 18" :y="bMid.y" font-size="14" fill="#059669" text-anchor="middle" font-weight="700">b={{ b }}</text>
-              <text :x="cMid.x + 14" :y="cMid.y - 8" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700">c={{ fmt(cLen) }}</text>
+              <text :x="cMid.x + 14" :y="cMid.y - 8" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700">c{{ isIntegerC ? '=' : '≈' }}{{ fmt(cLen) }}</text>
 
               <!-- right angle mark -->
               <polyline :points="rightAngleMark" fill="none" stroke="#64748b" stroke-width="1.5"/>
@@ -59,7 +60,7 @@
               <polyline :points="rightAngleMarkBig" fill="none" stroke="#64748b" stroke-width="1.5"/>
               <text :x="-a*scaleBig/2" :y="24" font-size="15" fill="#3f6fe0" text-anchor="middle" font-weight="700">a = {{ a }}</text>
               <text :x="14" :y="-b*scaleBig/2" font-size="15" fill="#059669" text-anchor="start" font-weight="700">b = {{ b }}</text>
-              <text :x="-a*scaleBig/2 - 10" :y="-b*scaleBig/2 - 10" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700">c = {{ fmt(cLen) }}</text>
+              <text :x="-a*scaleBig/2 - 10" :y="-b*scaleBig/2 - 10" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700">c {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</text>
 
               <line :x1="-a*scaleBig" y1="40" x2="0" y2="40" stroke="#c4cddd" stroke-width="1"/>
               <line :x1="-a*scaleBig" y1="35" :x2="-a*scaleBig" y2="45" stroke="#c4cddd" stroke-width="1"/>
@@ -76,7 +77,7 @@
                 <text x="20" y="28" font-size="13" fill="#6b7a90">勾股定理</text>
                 <text x="20" y="56" font-size="20" fill="#2f5fd6" font-weight="700" font-family="Times New Roman, serif">a² + b² = c²</text>
                 <text x="20" y="84" font-size="13" fill="#5f6f86">{{ a }}² + {{ b }}² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a+b*b) }}</text>
-                <text x="20" y="104" font-size="13" fill="#059669" font-weight="600">c = √{{ fmt(a*a+b*b) }} = {{ fmt(cLen) }}</text>
+                <text x="20" y="104" font-size="13" fill="#059669" font-weight="600">c = √{{ fmt(a*a+b*b) }} {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</text>
               </g>
             </g>
 
@@ -98,8 +99,8 @@
               <text :x="a*zs/2 - 6" :y="outer*zs - b*zs/2 - 6" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700">c</text>
 
               <!-- other labels -->
-              <text :x="a*zs + b*zs/2" :y="-10" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">b</text>
-              <text :x="outer*zs + 14" :y="a*zs/2 + 4" font-size="13" fill="#3f6fe0" text-anchor="middle" font-weight="700">a</text>
+              <text :x="b*zs + a*zs/2" :y="-10" font-size="13" fill="#3f6fe0" text-anchor="middle" font-weight="700">a</text>
+              <text :x="outer*zs + 14" :y="b*zs/2 + 4" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">b</text>
 
               <!-- inner square label -->
               <text :x="outer*zs/2" :y="outer*zs/2 + 5" font-size="16" fill="#b45309" text-anchor="middle" font-weight="800">c²</text>
@@ -120,7 +121,7 @@
         <div class="formula-bar">
           <span class="formula-label">验证：</span>
           <span class="formula-main small" v-if="viewMode==='zhaoshuang'">c² = (a+b)² - 2ab = {{ fmt((a+b)*(a+b)) }} - {{ fmt(2*a*b) }} = {{ fmt(a*a+b*b) }}，且 a²+b² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a+b*b) }}</span>
-          <span class="formula-main small" v-else>a² + b² = {{ a }}² + {{ b }}² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a + b*b) }} = c² &nbsp;→&nbsp; c = {{ fmt(cLen) }}</span>
+          <span class="formula-main small" v-else>a² + b² = {{ a }}² + {{ b }}² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a + b*b) }} = c² &nbsp;→&nbsp; c {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</span>
         </div>
       </div>
 
@@ -132,14 +133,14 @@
               <label>a <span class="control-name">（直角边）</span></label>
               <span class="control-val">{{ a }}</span>
             </div>
-            <input type="range" min="3" max="12" step="1" v-model.number="a" />
+            <input type="range" min="3" max="15" step="1" v-model.number="a" />
           </div>
           <div class="control">
             <div class="control-head">
               <label>b <span class="control-name">（直角边）</span></label>
               <span class="control-val">{{ b }}</span>
             </div>
-            <input type="range" min="3" max="12" step="1" v-model.number="b" />
+            <input type="range" min="3" max="15" step="1" v-model.number="b" />
           </div>
 
           <div class="presets">
@@ -156,7 +157,7 @@
           <div class="props">
             <div class="prop"><span class="prop-k">直角边 a</span><span class="prop-v">{{ a }}</span></div>
             <div class="prop"><span class="prop-k">直角边 b</span><span class="prop-v">{{ b }}</span></div>
-            <div class="prop"><span class="prop-k">斜边 c</span><span class="prop-v highlight">c = √(a²+b²) = {{ fmt(cLen) }}</span></div>
+            <div class="prop"><span class="prop-k">斜边 c</span><span class="prop-v highlight">c = √(a²+b²) {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</span></div>
             <div class="prop"><span class="prop-k">a²</span><span class="prop-v">{{ fmt(a*a) }}</span></div>
             <div class="prop"><span class="prop-k">b²</span><span class="prop-v">{{ fmt(b*b) }}</span></div>
             <div class="prop"><span class="prop-k">a² + b²</span><span class="prop-v">{{ fmt(a*a + b*b) }}</span></div>
@@ -180,17 +181,31 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
+import { proofDiagram } from './pythagorean.js'
 
 const W = 760
 const H = 560
 const scale = 18
-const scaleBig = 22
 const viewMode = ref('zhaoshuang')
 const a = ref(3)
 const b = ref(4)
+const scaleBig = computed(() => Math.min(22, (W / 2 - 125) / a.value, (H / 2 + 40) / b.value))
+const demoParameters = [
+  { label: '直角边 a', state: a, min: 3, max: 15, step: 1 },
+  { label: '直角边 b', state: b, min: 3, max: 15, step: 1 },
+]
 
 const cLen = computed(() => Math.sqrt(a.value * a.value + b.value * b.value))
 const isIntegerC = computed(() => Math.abs(cLen.value - Math.round(cLen.value)) < 1e-9)
+const squaresTransform = computed(() => {
+  const width = (a.value + 2 * b.value) * scale
+  const height = (2 * a.value + b.value) * scale
+  const factor = Math.min(1, (W - 80) / width, (H - 80) / height)
+  const x = (W + a.value * scale * factor) / 2
+  const y = (H + b.value * scale * factor) / 2
+  return `translate(${x}, ${y}) scale(${factor})`
+})
 
 function fmt(n) {
   const r = Math.round(n * 1000) / 1000
@@ -276,28 +291,13 @@ const zsOffset = computed(() => {
   const size = outer.value * zs.value
   return { x: Math.max(40, (W - size - 300) / 2), y: Math.max(30, (H - size) / 2) }
 })
-// four triangles around inner square
-const zsTri1 = computed(() => { // bottom-left: legs a (horizontal) and b (vertical up at left)
-  const s = zs.value; const av = a.value*s; const bv = b.value*s; const ov = outer.value*s
-  return `0,${ov} ${av},${ov} 0,${ov-bv}`
-})
-const zsTri2 = computed(() => { // bottom-right
-  const s = zs.value; const av = a.value*s; const bv = b.value*s; const ov = outer.value*s
-  return `${av},${ov} ${ov},${ov} ${ov},${ov-av}`
-})
-const zsTri3 = computed(() => { // top-right
-  const s = zs.value; const av = a.value*s; const bv = b.value*s; const ov = outer.value*s
-  return `${ov},${av} ${ov},0 ${ov-bv},0`
-})
-const zsTri4 = computed(() => { // top-left
-  const s = zs.value; const av = a.value*s; const bv = b.value*s; const ov = outer.value*s
-  return `${bv},0 0,0 0,${bv}`
-})
-const zsInner = computed(() => {
-  const s = zs.value; const av = a.value*s; const bv = b.value*s; const ov = outer.value*s
-  // inner square vertices (clockwise)
-  return `${av},${ov} ${ov},${ov-av} ${ov-bv},0 0,${bv}`
-})
+const proof = computed(() => proofDiagram(a.value, b.value, zs.value))
+const points = vertices => vertices.map(point => point.join(',')).join(' ')
+const zsTri1 = computed(() => points(proof.value.triangles[0]))
+const zsTri2 = computed(() => points(proof.value.triangles[1]))
+const zsTri3 = computed(() => points(proof.value.triangles[2]))
+const zsTri4 = computed(() => points(proof.value.triangles[3]))
+const zsInner = computed(() => points(proof.value.inner))
 
 function set(aa, bb) { a.value = aa; b.value = bb }
 </script>

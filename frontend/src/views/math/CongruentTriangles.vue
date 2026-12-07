@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation :key="criterion" :parameters="demoParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -132,6 +133,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 820
 const H = 420
@@ -148,6 +150,13 @@ const dF = ref(6)
 const eF = ref(7)
 const angleD = ref(55)
 const angleE = ref(60)
+const demoParameters = computed(() => [{
+  label: '边 DE',
+  state: dE,
+  min: criterion.value === 'SSS' ? Math.max(4, Math.floor(Math.abs(dF.value - eF.value) * 2 + 1) / 2) : 4,
+  max: criterion.value === 'SSS' ? Math.min(12, Math.ceil((dF.value + eF.value) * 2 - 1) / 2) : 12,
+  step: 0.5,
+}])
 
 const A = { x: 0, y: 0 }
 const B = computed(() => ({ x: baseAB.value * 18, y: 0 }))

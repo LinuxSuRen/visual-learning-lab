@@ -14,11 +14,11 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">7</div>
+            <div class="stat-num">17</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
-            <div class="stat-num">2</div>
+            <div class="stat-num">5</div>
             <div class="stat-label">学科覆盖</div>
           </div>
           <div class="stat">
@@ -242,6 +242,97 @@
             </div>
           </div>
         </router-link>
+
+        <router-link to="/chemistry/ph" class="scene-card card">
+          <div class="scene-icon chem-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <path d="M24 12h16M28 12v12L18 48c-1 3 1 6 4 6h20c3 0 5-3 4-6L36 24V12" stroke="#f59e0b" stroke-width="2.2" fill="rgba(245,158,11,0.06)" stroke-linejoin="round"/>
+              <path d="M22 42h20" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="3" fill="#4f7df3"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill chemistry">化学</span>
+              <span class="scene-tag">初中化学</span>
+            </div>
+            <h3>pH 酸碱度与指示剂</h3>
+            <p>调节 pH，观察酸碱分类、常见物质和石蕊、酚酞指示剂的颜色变化。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/circle" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">◯</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill math">数学</span><span class="scene-tag">圆与几何</span></div>
+            <h3>圆与圆周角</h3>
+            <p>观察半径、圆周角、圆周长和扇形面积的关系。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/statistics" class="scene-card card">
+          <div class="scene-icon math-bg"><div class="new-scene-symbol">▥</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill math">数学</span><span class="scene-tag">概率统计</span></div>
+            <h3>概率统计</h3>
+            <p>调节数据，理解平均数、中位数、众数与数据分布。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/circuit" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">↯</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">初中电学</span></div>
+            <h3>电路与欧姆定律</h3>
+            <p>搭建串联、并联或混联电路，观察各支路电压、电流和功率的变化。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/buoyancy" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">↓</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">浮力</span></div>
+            <h3>浮力与阿基米德原理</h3>
+            <p>比较浮力与重力，理解物体的漂浮、悬浮和下沉。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/density-pressure" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">ρ</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">密度与压强</span></div>
+            <h3>密度与压强</h3>
+            <p>调节质量、体积、面积和深度，观察密度与压强变化。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/biology/population" class="scene-card card">
+          <div class="scene-icon bio-bg"><div class="new-scene-symbol">◉</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill biology">生物</span><span class="scene-tag">生态</span></div><h3>种群增长</h3><p>调节出生率、环境容纳量和时间，观察种群数量变化曲线。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/biology/photosynthesis" class="scene-card card">
+          <div class="scene-icon bio-bg"><div class="new-scene-symbol">☀</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill biology">生物</span><span class="scene-tag">光合作用</span></div><h3>光合作用速率</h3><p>调节光照、二氧化碳和温度，观察光合速率变化。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/geography/climate" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">△</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill geography">地理</span><span class="scene-tag">自然地理</span></div><h3>气候与海拔</h3><p>调节海拔、纬度和降水，观察气温与气候带变化。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/geography/map-scale" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">1:1</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill geography">地理</span><span class="scene-tag">地图</span></div><h3>地图比例尺</h3><p>调节比例尺分母和图上距离，换算实际距离。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
       </div>
     </section>
 
@@ -382,6 +473,9 @@
 .math-bg { background: linear-gradient(180deg, #f0f5ff 0%, #f8faff 100%); }
 .geo-bg { background: linear-gradient(180deg, #f5f2ff 0%, #faf9ff 100%); }
 .phy-bg { background: linear-gradient(180deg, #effaf6 0%, #f7fcfa 100%); }
+.chem-bg { background: linear-gradient(180deg, #fff7eb 0%, #fffbf5 100%); }
+.bio-bg { background: linear-gradient(180deg, #eff9ea 0%, #f8fcf5 100%); }
+.new-scene-symbol { font-size: 44px; font-weight: 800; color: #4f7df3; }
 .scene-body {
   padding: 20px;
   display: flex;

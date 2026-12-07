@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation :parameters="demoParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -169,6 +170,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 900
 const H = 460
@@ -184,6 +186,12 @@ const f1 = ref(10)
 const l1 = ref(3)
 const f2 = ref(15)
 const l2 = ref(2)
+const demoParameters = [
+  { label: '左侧力 F₁', state: f1, min: 1, max: 20, step: 1 },
+  { label: '左侧力臂 L₁', state: l1, min: 1, max: 5, step: 1 },
+  { label: '右侧力 F₂', state: f2, min: 1, max: 20, step: 1 },
+  { label: '右侧力臂 L₂', state: l2, min: 1, max: 5, step: 1 },
+]
 
 const leftMoment = computed(() => f1.value * l1.value)
 const rightMoment = computed(() => f2.value * l2.value)

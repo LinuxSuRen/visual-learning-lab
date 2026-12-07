@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation :parameters="demoParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -156,6 +157,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 720
 const H = 520
@@ -167,6 +169,10 @@ const yMax = 10
 
 const k = ref(1.5)
 const b = ref(-1)
+const demoParameters = [
+  { label: '斜率 k', state: k, min: -5, max: 5, step: 0.1 },
+  { label: '截距 b', state: b, min: -8, max: 8, step: 0.1 },
+]
 const hover = ref(null)
 const showSlope = ref(true)
 const showCompare = ref(false)
