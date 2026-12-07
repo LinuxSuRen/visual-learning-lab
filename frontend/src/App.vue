@@ -52,6 +52,10 @@
             <span class="nav-dot"></span>
             凸透镜成像
           </router-link>
+          <router-link to="/physics/telescope" class="nav-link">
+            <span class="nav-dot"></span>
+            望远镜原理
+          </router-link>
           <router-link to="/physics/lever" class="nav-link">
             <span class="nav-dot"></span>
             杠杆平衡

@@ -61,6 +61,7 @@ const keywords = {
   circle: '圆 圆周角 扇形',
   statistics: '概率 统计 平均数 中位数 众数',
   lens: '透镜 光学 成像 焦距',
+  telescope: '望远镜 开普勒 折射 物镜 目镜 光学 焦距',
   lever: '杠杆 平衡 力臂',
   circuit: '电路 电压 电阻 电流 欧姆 串联 并联 混联',
   buoyancy: '浮力 阿基米德 浮沉',

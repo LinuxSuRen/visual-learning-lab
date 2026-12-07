@@ -10,6 +10,7 @@ import Geometry from './views/math/Geometry.vue'
 import Pythagorean from './views/math/Pythagorean.vue'
 import CongruentTriangles from './views/math/CongruentTriangles.vue'
 import Lens from './views/physics/Lens.vue'
+import Telescope from './views/physics/Telescope.vue'
 import Lever from './views/physics/Lever.vue'
 import PHScale from './views/chemistry/PHScale.vue'
 import CircleAngle from './views/math/CircleAngle.vue'
@@ -30,6 +31,7 @@ const routes = [
   { path: '/math/pythagorean', name: 'pythagorean', component: Pythagorean, meta: { title: '勾股定理', subject: 'math' } },
   { path: '/math/congruent-triangles', name: 'congruent-triangles', component: CongruentTriangles, meta: { title: '全等三角形判定', subject: 'math' } },
   { path: '/physics/lens', name: 'lens', component: Lens, meta: { title: '凸透镜成像', subject: 'physics' } },
+  { path: '/physics/telescope', name: 'telescope', component: Telescope, meta: { title: '望远镜原理', subject: 'physics' } },
   { path: '/physics/lever', name: 'lever', component: Lever, meta: { title: '杠杆平衡', subject: 'physics' } },
   { path: '/chemistry/ph', name: 'ph', component: PHScale, meta: { title: 'pH 酸碱度与指示剂', subject: 'chemistry' } },
   { path: '/math/circle', name: 'circle', component: CircleAngle, meta: { title: '圆与圆周角', subject: 'math' } },

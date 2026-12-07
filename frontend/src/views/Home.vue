@@ -14,7 +14,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">17</div>
+            <div class="stat-num">18</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
@@ -216,6 +216,22 @@
             <div class="scene-footer">
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/telescope" class="scene-card card">
+          <div class="scene-icon phy-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+              <path d="M12 38L41 18L48 28L19 48Z" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2"/>
+              <path d="M41 18L45 15L53 26L48 28M19 48L23 53" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              <path d="M31 40L30 56M31 40L43 54" stroke="#8aa89b" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">光学</span></div>
+            <h3>望远镜原理</h3>
+            <p>调节物镜和目镜焦距，探索开普勒式望远镜的光路与角放大率。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
           </div>
         </router-link>
 
