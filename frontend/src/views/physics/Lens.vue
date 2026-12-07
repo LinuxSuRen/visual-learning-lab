@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation :parameters="demoParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -200,6 +201,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 900
 const H = 480
@@ -212,6 +214,11 @@ const scale = 10 // pixels per cm
 const f = ref(8)
 const objDist = ref(20)
 const objH = ref(5)
+const demoParameters = [
+  { label: '物距', state: objDist, min: 2, max: 36, step: 0.5 },
+  { label: '焦距', state: f, min: 5, max: 12, step: 0.5 },
+  { label: '物高', state: objH, min: 2, max: 8, step: 0.5 },
+]
 const showRays = ref(true)
 
 const objX = computed(() => cx - objDist.value * scale)

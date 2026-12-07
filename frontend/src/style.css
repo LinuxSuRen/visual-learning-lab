@@ -114,6 +114,31 @@ input[type="range"] {
 .pill.math { background: #e8f0ff; color: #3f6fe0; }
 .pill.physics { background: #e9fbf4; color: #0d9a6a; }
 .pill.chemistry { background: #fff4e5; color: #d97706; }
+.pill.biology { background: #edf9e8; color: #3f8429; }
+.pill.geography { background: #edf7ff; color: #3277ad; }
+
+.page { display: flex; flex-direction: column; gap: 20px; }
+.page-header h1 { margin: 8px 0; font-size: 28px; font-weight: 800; color: #1a2540; }
+.page-desc { margin: 0; max-width: 900px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 20px; align-items: start; }
+.viz { padding: 20px; }
+.plot { width: 100%; height: auto; display: block; border: 1px solid #e8ecf2; border-radius: 10px; }
+.controls { display: flex; flex-direction: column; }
+.control-card { padding: 20px; }
+.control { margin-bottom: 16px; }
+.control-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.control-head label { font-size: 14px; font-weight: 700; color: var(--text); }
+.control-head b { color: #315db6; font-family: var(--mono); }
+.section-title.result { margin-top: 8px; }
+.section-title .dot.green { background: #10b981; }
+.prop { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #f0f3f7; font-size: 13px; }
+.prop:last-child { border-bottom: none; }
+.prop span { color: var(--muted); }
+.prop b { color: var(--text); text-align: right; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
 
 .section-title {
   font-size: 14px;

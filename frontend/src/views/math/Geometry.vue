@@ -10,6 +10,7 @@
       </div>
     </div>
 
+    <ParameterAnimation v-if="mode !== 'reflect'" :key="mode" :parameters="mode === 'translate' ? translationParameters : rotationParameters" />
     <div class="layout">
       <div class="viz card">
         <div class="viz-head">
@@ -210,6 +211,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 720
 const H = 520
@@ -223,6 +225,11 @@ const mode = ref('translate')
 const dx = ref(3)
 const dy = ref(2)
 const angle = ref(90)
+const translationParameters = [
+  { label: '水平平移', state: dx, min: -8, max: 8, step: 1 },
+  { label: '垂直平移', state: dy, min: -8, max: 8, step: 1 },
+]
+const rotationParameters = [{ label: '旋转角度', state: angle, min: -180, max: 180, step: 5 }]
 const center = ref({ x: 0, y: 0 })
 const reflectAxis = ref('x')
 

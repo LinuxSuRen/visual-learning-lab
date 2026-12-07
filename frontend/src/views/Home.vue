@@ -14,11 +14,11 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">3</div>
+            <div class="stat-num">17</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
-            <div class="stat-num">2</div>
+            <div class="stat-num">5</div>
             <div class="stat-label">学科覆盖</div>
           </div>
           <div class="stat">
@@ -88,6 +88,28 @@
       </div>
 
       <div class="cards">
+        <router-link to="/math/linear" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="10" y1="44" x2="54" y2="44" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="32" y1="10" x2="32" y2="54" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="12" y1="50" x2="52" y2="18" stroke="#4f7df3" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="2.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中函数</span>
+            </div>
+            <h3>一次函数</h3>
+            <p>调节斜率 k 与截距 b，理解直线倾斜、升降、平移与交点的变化规律。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
         <router-link to="/math/parabola" class="scene-card card">
           <div class="scene-icon math-bg">
             <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
@@ -131,6 +153,48 @@
           </div>
         </router-link>
 
+        <router-link to="/math/pythagorean" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <polygon points="18,46 46,46 18,18" stroke="#4f7df3" stroke-width="2.2" fill="rgba(79,125,243,0.08)"/>
+              <rect x="18" y="46" width="10" height="10" stroke="#10b981" stroke-width="1.5" fill="rgba(16,185,129,0.12)"/>
+              <rect x="8" y="18" width="10" height="28" stroke="#4f7df3" stroke-width="1.2" fill="rgba(79,125,243,0.06)"/>
+              <text x="38" y="30" font-size="10" fill="#d97706" font-weight="700">c²</text>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中几何</span>
+            </div>
+            <h3>勾股定理</h3>
+            <p>通过面积拼接直观理解 a² + b² = c²，拖动直角边观察斜边与面积关系。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/congruent-triangles" class="scene-card card">
+          <div class="scene-icon geo-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <polygon points="14,46 30,18 46,46" stroke="#4f7df3" stroke-width="2.2" fill="rgba(79,125,243,0.08)"/>
+              <polygon points="20,46 36,18 52,46" stroke="#10b981" stroke-width="2.2" fill="rgba(16,185,129,0.08)"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初中几何</span>
+            </div>
+            <h3>全等三角形判定</h3>
+            <p>通过调节边角条件，验证 SSS/SAS/ASA/AAS 判定，理解“什么条件才能确定全等”。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
         <router-link to="/physics/lens" class="scene-card card">
           <div class="scene-icon phy-bg">
             <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
@@ -153,6 +217,121 @@
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>
           </div>
+        </router-link>
+
+        <router-link to="/physics/lever" class="scene-card card">
+          <div class="scene-icon phy-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <line x1="10" y1="28" x2="54" y2="28" stroke="#b8925f" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="32,28 26,44 38,44" fill="#8a97aa"/>
+              <line x1="18" y1="28" x2="18" y2="16" stroke="#4f7df3" stroke-width="2"/>
+              <line x1="46" y1="28" x2="46" y2="20" stroke="#10b981" stroke-width="2"/>
+              <circle cx="18" cy="14" r="2" fill="#4f7df3"/>
+              <circle cx="46" cy="18" r="2" fill="#10b981"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill physics">物理</span>
+              <span class="scene-tag">初中力学</span>
+            </div>
+            <h3>杠杆平衡</h3>
+            <p>调节力和力臂，验证杠杆平衡条件 F₁L₁ = F₂L₂，理解省力、费力与等臂杠杆。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/chemistry/ph" class="scene-card card">
+          <div class="scene-icon chem-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <path d="M24 12h16M28 12v12L18 48c-1 3 1 6 4 6h20c3 0 5-3 4-6L36 24V12" stroke="#f59e0b" stroke-width="2.2" fill="rgba(245,158,11,0.06)" stroke-linejoin="round"/>
+              <path d="M22 42h20" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="3" fill="#4f7df3"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill chemistry">化学</span>
+              <span class="scene-tag">初中化学</span>
+            </div>
+            <h3>pH 酸碱度与指示剂</h3>
+            <p>调节 pH，观察酸碱分类、常见物质和石蕊、酚酞指示剂的颜色变化。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/circle" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">◯</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill math">数学</span><span class="scene-tag">圆与几何</span></div>
+            <h3>圆与圆周角</h3>
+            <p>观察半径、圆周角、圆周长和扇形面积的关系。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/math/statistics" class="scene-card card">
+          <div class="scene-icon math-bg"><div class="new-scene-symbol">▥</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill math">数学</span><span class="scene-tag">概率统计</span></div>
+            <h3>概率统计</h3>
+            <p>调节数据，理解平均数、中位数、众数与数据分布。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/circuit" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">↯</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">初中电学</span></div>
+            <h3>电路与欧姆定律</h3>
+            <p>搭建串联、并联或混联电路，观察各支路电压、电流和功率的变化。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/buoyancy" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">↓</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">浮力</span></div>
+            <h3>浮力与阿基米德原理</h3>
+            <p>比较浮力与重力，理解物体的漂浮、悬浮和下沉。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/physics/density-pressure" class="scene-card card">
+          <div class="scene-icon phy-bg"><div class="new-scene-symbol">ρ</div></div>
+          <div class="scene-body">
+            <div class="scene-meta"><span class="pill physics">物理</span><span class="scene-tag">密度与压强</span></div>
+            <h3>密度与压强</h3>
+            <p>调节质量、体积、面积和深度，观察密度与压强变化。</p>
+            <div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div>
+          </div>
+        </router-link>
+
+        <router-link to="/biology/population" class="scene-card card">
+          <div class="scene-icon bio-bg"><div class="new-scene-symbol">◉</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill biology">生物</span><span class="scene-tag">生态</span></div><h3>种群增长</h3><p>调节出生率、环境容纳量和时间，观察种群数量变化曲线。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/biology/photosynthesis" class="scene-card card">
+          <div class="scene-icon bio-bg"><div class="new-scene-symbol">☀</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill biology">生物</span><span class="scene-tag">光合作用</span></div><h3>光合作用速率</h3><p>调节光照、二氧化碳和温度，观察光合速率变化。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/geography/climate" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">△</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill geography">地理</span><span class="scene-tag">自然地理</span></div><h3>气候与海拔</h3><p>调节海拔、纬度和降水，观察气温与气候带变化。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
+        </router-link>
+
+        <router-link to="/geography/map-scale" class="scene-card card">
+          <div class="scene-icon geo-bg"><div class="new-scene-symbol">1:1</div></div>
+          <div class="scene-body"><div class="scene-meta"><span class="pill geography">地理</span><span class="scene-tag">地图</span></div><h3>地图比例尺</h3><p>调节比例尺分母和图上距离，换算实际距离。</p><div class="scene-footer"><span class="learn-more">进入实验 <span class="arrow">→</span></span></div></div>
         </router-link>
       </div>
     </section>
@@ -294,6 +473,9 @@
 .math-bg { background: linear-gradient(180deg, #f0f5ff 0%, #f8faff 100%); }
 .geo-bg { background: linear-gradient(180deg, #f5f2ff 0%, #faf9ff 100%); }
 .phy-bg { background: linear-gradient(180deg, #effaf6 0%, #f7fcfa 100%); }
+.chem-bg { background: linear-gradient(180deg, #fff7eb 0%, #fffbf5 100%); }
+.bio-bg { background: linear-gradient(180deg, #eff9ea 0%, #f8fcf5 100%); }
+.new-scene-symbol { font-size: 44px; font-weight: 800; color: #4f7df3; }
 .scene-body {
   padding: 20px;
   display: flex;
