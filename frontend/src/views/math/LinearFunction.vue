@@ -3,7 +3,7 @@
     <div class="page-header">
       <div>
         <div class="page-badge pill math">数学 · 初中函数</div>
-        <h1>一次函数 <span class="formula-title">y = kx + b</span></h1>
+        <h1>一次函数 <MathFormula class="formula-title" formula="y = kx + b" /></h1>
         <p class="page-desc">
           调节斜率 k 和截距 b，观察直线的倾斜程度、升降趋势以及与坐标轴的交点。理解“k 决定方向，b 决定位置”。
         </p>
@@ -89,7 +89,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">当前函数：</span>
-          <span class="formula-main">{{ formulaText }}</span>
+          <MathFormula class="formula-main" :formula="formulaText" />
         </div>
       </div>
 
@@ -120,8 +120,8 @@
 
           <div class="presets">
             <span class="presets-label">试一试：</span>
-            <button class="btn sm" @click="apply(1,0)">y=x</button>
-            <button class="btn sm" @click="apply(2,1)">y=2x+1</button>
+            <button class="btn sm" @click="apply(1,0)"><MathFormula formula="y=x" /></button>
+            <button class="btn sm" @click="apply(2,1)"><MathFormula formula="y=2x+1" /></button>
             <button class="btn sm" @click="apply(-1,3)">下降</button>
             <button class="btn sm" @click="apply(0,2)">水平线</button>
           </div>
@@ -158,6 +158,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
+import MathFormula from '../../components/MathFormula.vue'
 
 const W = 720
 const H = 520

@@ -125,7 +125,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">成像结论：</span>
-          <span class="formula-main small">{{ conclusion }}</span>
+          <span class="formula-main small">{{ conclusion.text }} <MathFormula :formula="conclusion.formula" /></span>
         </div>
       </div>
 
@@ -201,6 +201,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import MathFormula from '../../components/MathFormula.vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 900
@@ -301,11 +302,11 @@ const application = computed(() => {
 const conclusion = computed(() => {
   const u = objDist.value
   const fv = f.value
-  if (Math.abs(u - fv) < 0.2) return `物距 u = f 时，从物体发出的光经凸透镜后平行射出，不能成像。`
-  if (u > 2 * fv) return `物距 u > 2f，成倒立、缩小的实像，像距 f < v < 2f。应用：照相机。`
-  if (Math.abs(u - 2 * fv) < 0.2) return `物距 u = 2f，成倒立、等大的实像，像距 v = 2f。`
-  if (u > fv) return `物距 f < u < 2f，成倒立、放大的实像，像距 v > 2f。应用：投影仪。`
-  return `物距 u < f，成正立、放大的虚像，像与物在透镜同侧。应用：放大镜。`
+  if (Math.abs(u - fv) < 0.2) return { text: '物距等于焦距时，光线平行射出，不能成像。', formula: 'u=f' }
+  if (u > 2 * fv) return { text: '成倒立、缩小的实像，应用：照相机。', formula: 'u>2f,\\quad f<v<2f' }
+  if (Math.abs(u - 2 * fv) < 0.2) return { text: '成倒立、等大的实像。', formula: 'u=2f,\\quad v=2f' }
+  if (u > fv) return { text: '成倒立、放大的实像，应用：投影仪。', formula: 'f<u<2f,\\quad v>2f' }
+  return { text: '成正立、放大的虚像，像与物在透镜同侧，应用：放大镜。', formula: 'u<f' }
 })
 
 // Ray endpoints

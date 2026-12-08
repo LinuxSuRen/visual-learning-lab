@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test src/components/parameterSweep.test.js src/views/math/pythagorean.test.js src/views/physics/circuit.test.js src/views/physics/telescope.test.js",
+    "test": "node --test src/components/parameterSweep.test.js src/components/renderMath.test.js src/views/math/pythagorean.test.js src/views/math/functionGraphs.test.js src/views/physics/circuit.test.js src/views/physics/telescope.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },

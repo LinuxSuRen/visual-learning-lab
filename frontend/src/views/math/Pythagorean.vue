@@ -5,7 +5,7 @@
         <div class="page-badge pill math">数学 · 初中几何</div>
         <h1>勾股定理</h1>
         <p class="page-desc">
-          拖动直角三角形的两条直角边，观察三边平方关系：<b>a² + b² = c²</b>。通过面积可视化与赵爽弦图，直观看到“两个小正方形面积之和 = 大正方形面积”。
+          拖动直角三角形的两条直角边，观察三边平方关系：<MathFormula formula="a^2+b^2=c^2" />。通过面积可视化与赵爽弦图，直观看到“两个小正方形面积之和 = 大正方形面积”。
         </p>
       </div>
     </div>
@@ -120,8 +120,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">验证：</span>
-          <span class="formula-main small" v-if="viewMode==='zhaoshuang'">c² = (a+b)² - 2ab = {{ fmt((a+b)*(a+b)) }} - {{ fmt(2*a*b) }} = {{ fmt(a*a+b*b) }}，且 a²+b² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a+b*b) }}</span>
-          <span class="formula-main small" v-else>a² + b² = {{ a }}² + {{ b }}² = {{ fmt(a*a) }} + {{ fmt(b*b) }} = {{ fmt(a*a + b*b) }} = c² &nbsp;→&nbsp; c {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</span>
+          <MathFormula class="formula-main small" :formula="validationFormula" />
         </div>
       </div>
 
@@ -157,10 +156,10 @@
           <div class="props">
             <div class="prop"><span class="prop-k">直角边 a</span><span class="prop-v">{{ a }}</span></div>
             <div class="prop"><span class="prop-k">直角边 b</span><span class="prop-v">{{ b }}</span></div>
-            <div class="prop"><span class="prop-k">斜边 c</span><span class="prop-v highlight">c = √(a²+b²) {{ isIntegerC ? '=' : '≈' }} {{ fmt(cLen) }}</span></div>
-            <div class="prop"><span class="prop-k">a²</span><span class="prop-v">{{ fmt(a*a) }}</span></div>
-            <div class="prop"><span class="prop-k">b²</span><span class="prop-v">{{ fmt(b*b) }}</span></div>
-            <div class="prop"><span class="prop-k">a² + b²</span><span class="prop-v">{{ fmt(a*a + b*b) }}</span></div>
+            <div class="prop"><span class="prop-k">斜边 c</span><span class="prop-v highlight"><MathFormula :formula="hypotenuseFormula" /></span></div>
+            <div class="prop"><span class="prop-k"><MathFormula formula="a^2" /></span><span class="prop-v">{{ fmt(a*a) }}</span></div>
+            <div class="prop"><span class="prop-k"><MathFormula formula="b^2" /></span><span class="prop-v">{{ fmt(b*b) }}</span></div>
+            <div class="prop"><span class="prop-k"><MathFormula formula="a^2+b^2" /></span><span class="prop-v">{{ fmt(a*a + b*b) }}</span></div>
             <div class="prop"><span class="prop-k">是否整数斜边</span><span class="prop-v">{{ isIntegerC ? '是（勾股数）' : '否（无理数）' }}</span></div>
           </div>
         </div>
@@ -170,7 +169,7 @@
           <ul class="insight-list">
             <li>勾股定理只适用于<b>直角三角形</b>。</li>
             <li>赵爽弦图用“面积守恒”证明：大正方形面积 = 4 个直角三角形面积 + 中间小正方形面积。</li>
-            <li>代数上：<b>(a+b)² = 4·(ab/2) + c²</b>，化简得到 <b>a²+b²=c²</b>。</li>
+            <li>代数上：<MathFormula formula="(a+b)^2=4\cdot\frac{ab}{2}+c^2" />，化简得到 <MathFormula formula="a^2+b^2=c^2" />。</li>
             <li>满足 a²+b²=c² 的三个正整数称为<b>勾股数</b>，如 (3,4,5)、(5,12,13)。</li>
           </ul>
         </div>
@@ -182,6 +181,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
+import MathFormula from '../../components/MathFormula.vue'
 import { proofDiagram } from './pythagorean.js'
 
 const W = 760
@@ -198,6 +198,13 @@ const demoParameters = [
 
 const cLen = computed(() => Math.sqrt(a.value * a.value + b.value * b.value))
 const isIntegerC = computed(() => Math.abs(cLen.value - Math.round(cLen.value)) < 1e-9)
+const hypotenuseFormula = computed(() => `c = \\sqrt{a^2+b^2} ${isIntegerC.value ? '=' : '\\approx'} ${fmt(cLen.value)}`)
+const validationFormula = computed(() => {
+  if (viewMode.value === 'zhaoshuang') {
+    return `c^2=(a+b)^2-2ab=${fmt((a.value + b.value) ** 2)}-${fmt(2 * a.value * b.value)}=${fmt(a.value ** 2 + b.value ** 2)};\\quad a^2+b^2=${fmt(a.value ** 2)}+${fmt(b.value ** 2)}=${fmt(a.value ** 2 + b.value ** 2)}`
+  }
+  return `a^2+b^2=${a.value}^2+${b.value}^2=${fmt(a.value ** 2)}+${fmt(b.value ** 2)}=${fmt(a.value ** 2 + b.value ** 2)}=c^2;\\quad c ${isIntegerC.value ? '=' : '\\approx'} ${fmt(cLen.value)}`
+})
 const squaresTransform = computed(() => {
   const width = (a.value + 2 * b.value) * scale
   const height = (2 * a.value + b.value) * scale

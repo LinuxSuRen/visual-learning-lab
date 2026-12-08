@@ -22,6 +22,10 @@
             <span class="nav-dot"></span>
             二次函数抛物线
           </router-link>
+          <router-link to="/math/functions" class="nav-link">
+            <span class="nav-dot"></span>
+            常见函数图像
+          </router-link>
           <router-link to="/math/geometry" class="nav-link">
             <span class="nav-dot"></span>
             几何图形变换
@@ -100,7 +104,7 @@
       <div class="sidebar-footer">
         <div class="footer-note">
           <span class="footer-badge">开源项目</span>
-          <p>面向初中理科的交互式可视化学习工具</p>
+          <p>面向中学理科的交互式可视化学习工具</p>
         </div>
         <a class="github-link" href="https://github.com/LinuxSuRen/visual-learning-lab" target="_blank" rel="noreferrer">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">

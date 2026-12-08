@@ -65,7 +65,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">当前条件：</span>
-          <span class="formula-main small">{{ conditionText }}</span>
+          <span class="formula-main small">{{ conditionText.description }} <MathFormula :formula="conditionText.formula" /></span>
         </div>
       </div>
 
@@ -133,6 +133,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import MathFormula from '../../components/MathFormula.vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 820
@@ -220,10 +221,10 @@ const isCongruent = computed(() => {
 })
 
 const conditionText = computed(() => {
-  if (criterion.value === 'SSS') return `SSS：比较三边 AB=DE, AC=DF, BC=EF 是否分别相等`
-  if (criterion.value === 'SAS') return `SAS：比较两边 AB=DE, AC=DF 及夹角 ∠A=∠D 是否分别相等`
-  if (criterion.value === 'ASA') return `ASA：比较两角 ∠A=∠D, ∠B=∠E 及夹边 AB=DE 是否分别相等`
-  return `AAS：比较两角 ∠A=∠D, ∠B=∠E 及对边 AC=DF 是否分别相等`
+  if (criterion.value === 'SSS') return { description: 'SSS：比较三边是否分别相等', formula: 'AB=DE,\\;AC=DF,\\;BC=EF' }
+  if (criterion.value === 'SAS') return { description: 'SAS：比较两边及夹角是否分别相等', formula: 'AB=DE,\\;AC=DF,\\;\\angle A=\\angle D' }
+  if (criterion.value === 'ASA') return { description: 'ASA：比较两角及夹边是否分别相等', formula: '\\angle A=\\angle D,\\;\\angle B=\\angle E,\\;AB=DE' }
+  return { description: 'AAS：比较两角及一角的对边是否分别相等', formula: '\\angle A=\\angle D,\\;\\angle B=\\angle E,\\;AC=DF' }
 })
 
 function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y) / 18 }

@@ -2,7 +2,7 @@
   <div class="home">
     <section class="hero card">
       <div class="hero-text">
-        <p class="eyebrow">面向初中理科的开源学习工具</p>
+        <p class="eyebrow">面向中学理科的开源学习工具</p>
         <h1>把抽象知识，变成<span class="hl">看得见</span>的过程</h1>
         <p class="hero-desc">
           通过交互式图形，直观理解数学、物理中的核心概念。拖动参数、观察变化、建立直觉——
@@ -14,7 +14,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">18</div>
+            <div class="stat-num">19</div>
             <div class="stat-label">互动场景</div>
           </div>
           <div class="stat">
@@ -132,6 +132,28 @@
           </div>
         </router-link>
 
+        <router-link to="/math/functions" class="scene-card card">
+          <div class="scene-icon math-bg">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+              <line x1="9" y1="44" x2="55" y2="44" stroke="#8aa8f5" stroke-width="1.5"/>
+              <line x1="32" y1="10" x2="32" y2="55" stroke="#8aa8f5" stroke-width="1.5"/>
+              <path d="M12 41 C20 40 22 36 26 28 C31 17 34 15 51 12" stroke="#4f7df3" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M13 18 C24 20 29 27 32 32 C36 39 42 43 52 45" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta">
+              <span class="pill math">数学</span>
+              <span class="scene-tag">初高中函数</span>
+            </div>
+            <h3>常见函数图像</h3>
+            <p>探索幂函数、指数函数、对数函数、反比例函数等图像，比较定义域、单调性与渐近线。</p>
+            <div class="scene-footer">
+              <span class="learn-more">进入实验 <span class="arrow">→</span></span>
+            </div>
+          </div>
+        </router-link>
+
         <router-link to="/math/geometry" class="scene-card card">
           <div class="scene-icon geo-bg">
             <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
@@ -168,7 +190,7 @@
               <span class="scene-tag">初中几何</span>
             </div>
             <h3>勾股定理</h3>
-            <p>通过面积拼接直观理解 a² + b² = c²，拖动直角边观察斜边与面积关系。</p>
+            <p>通过面积拼接直观理解 <MathFormula formula="a^2+b^2=c^2" />，拖动直角边观察斜边与面积关系。</p>
             <div class="scene-footer">
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>
@@ -252,7 +274,7 @@
               <span class="scene-tag">初中力学</span>
             </div>
             <h3>杠杆平衡</h3>
-            <p>调节力和力臂，验证杠杆平衡条件 F₁L₁ = F₂L₂，理解省力、费力与等臂杠杆。</p>
+            <p>调节力和力臂，验证杠杆平衡条件 <MathFormula formula="F_1L_1=F_2L_2" />，理解省力、费力与等臂杠杆。</p>
             <div class="scene-footer">
               <span class="learn-more">进入实验 <span class="arrow">→</span></span>
             </div>
@@ -372,6 +394,10 @@
     </section>
   </div>
 </template>
+
+<script setup>
+import MathFormula from '../components/MathFormula.vue'
+</script>
 
 <style scoped>
 .home { display: flex; flex-direction: column; gap: 28px; }

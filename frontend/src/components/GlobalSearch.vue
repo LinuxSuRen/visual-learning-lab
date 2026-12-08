@@ -55,6 +55,7 @@ const subjects = { math: '数学', physics: '物理', chemistry: '化学', biolo
 const keywords = {
   linear: '斜率 截距 直线 一次函数',
   parabola: '二次函数 顶点 零点 抛物线',
+  functions: '函数图像 幂函数 指数 对数 反比例 正弦 平方根 定义域 值域',
   geometry: '平移 旋转 对称 几何',
   pythagorean: '勾股 面积 直角三角形',
   'congruent-triangles': '全等 三角形 sss sas asa aas',

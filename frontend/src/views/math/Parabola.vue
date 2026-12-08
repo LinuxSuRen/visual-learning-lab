@@ -3,7 +3,7 @@
     <div class="page-header">
       <div>
         <div class="page-badge pill math">数学 · 初中函数</div>
-        <h1>二次函数抛物线 <span class="formula-title">y = ax² + bx + c</span></h1>
+        <h1>二次函数抛物线 <MathFormula class="formula-title" formula="y = ax^2 + bx + c" /></h1>
         <p class="page-desc">
           拖动参数，观察抛物线的开口方向、宽窄、顶点位置和对称轴如何变化。理解每个系数对图像的影响。
         </p>
@@ -95,7 +95,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">当前函数：</span>
-          <span class="formula-main">{{ formulaText }}</span>
+          <MathFormula class="formula-main" :formula="formulaText" />
         </div>
       </div>
 
@@ -132,7 +132,7 @@
 
           <div class="presets">
             <span class="presets-label">试一试：</span>
-            <button class="btn sm" @click="applyPreset(1,0,0)">y=x²</button>
+            <button class="btn sm" @click="applyPreset(1,0,0)"><MathFormula formula="y=x^2" /></button>
             <button class="btn sm" @click="applyPreset(-1,0,4)">开口向下</button>
             <button class="btn sm" @click="applyPreset(1,-4,3)">有两个零点</button>
             <button class="btn sm" @click="applyPreset(0.5,0,2)">无零点</button>
@@ -194,6 +194,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
+import MathFormula from '../../components/MathFormula.vue'
 
 const W = 720
 const H = 520
@@ -315,7 +316,7 @@ const formulaText = computed(() => {
     const sign = aa < 0 ? '-' : ''
     const abs = Math.abs(aa)
     const coeff = abs === 1 ? '' : fmtNum(abs)
-    s += `${sign}${coeff}x²`
+    s += `${sign}${coeff}x^{2}`
     first = false
   }
   if (bb !== 0) {

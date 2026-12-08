@@ -2,10 +2,12 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import './style.css'
+import 'katex/dist/katex.min.css'
 
 import Home from './views/Home.vue'
 import LinearFunction from './views/math/LinearFunction.vue'
 import Parabola from './views/math/Parabola.vue'
+import FunctionGraphs from './views/math/FunctionGraphs.vue'
 import Geometry from './views/math/Geometry.vue'
 import Pythagorean from './views/math/Pythagorean.vue'
 import CongruentTriangles from './views/math/CongruentTriangles.vue'
@@ -27,6 +29,7 @@ const routes = [
   { path: '/', name: 'home', component: Home },
   { path: '/math/linear', name: 'linear', component: LinearFunction, meta: { title: '一次函数', subject: 'math' } },
   { path: '/math/parabola', name: 'parabola', component: Parabola, meta: { title: '二次函数抛物线', subject: 'math' } },
+  { path: '/math/functions', name: 'functions', component: FunctionGraphs, meta: { title: '常见函数图像', subject: 'math' } },
   { path: '/math/geometry', name: 'geometry', component: Geometry, meta: { title: '几何图形变换', subject: 'math' } },
   { path: '/math/pythagorean', name: 'pythagorean', component: Pythagorean, meta: { title: '勾股定理', subject: 'math' } },
   { path: '/math/congruent-triangles', name: 'congruent-triangles', component: CongruentTriangles, meta: { title: '全等三角形判定', subject: 'math' } },

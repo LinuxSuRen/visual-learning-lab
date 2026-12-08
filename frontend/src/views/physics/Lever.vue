@@ -5,7 +5,7 @@
         <div class="page-badge pill physics">物理 · 初中力学</div>
         <h1>杠杆平衡</h1>
         <p class="page-desc">
-          调节左右两侧的力和力臂，观察杠杆何时平衡。理解杠杆平衡条件：<b>F₁ × L₁ = F₂ × L₂</b>（动力×动力臂 = 阻力×阻力臂）。
+          调节左右两侧的力和力臂，观察杠杆何时平衡。理解杠杆平衡条件：<MathFormula formula="F_1L_1=F_2L_2" />（动力×动力臂 = 阻力×阻力臂）。
         </p>
       </div>
     </div>
@@ -101,7 +101,7 @@
         </div>
         <div class="formula-bar">
           <span class="formula-label">平衡条件：</span>
-          <span class="formula-main small">F₁ × L₁ = {{ f1 }} × {{ l1 }} = {{ leftMoment.toFixed(1) }}&nbsp;&nbsp; {{ balanced ? '=' : (netMoment > 0 ? '>' : '<') }} &nbsp;&nbsp;F₂ × L₂ = {{ f2 }} × {{ l2 }} = {{ rightMoment.toFixed(1) }}</span>
+          <MathFormula class="formula-main small" :formula="balanceFormula" />
         </div>
       </div>
 
@@ -156,7 +156,7 @@
         <div class="card control-card insight">
           <h3 class="section-title"><span class="dot" style="background:#f59e0b"></span>观察要点</h3>
           <ul class="insight-list">
-            <li>杠杆平衡条件：<b>F₁L₁ = F₂L₂</b>。</li>
+            <li>杠杆平衡条件：<MathFormula formula="F_1L_1=F_2L_2" />。</li>
             <li>当动力臂大于阻力臂（L₁ &gt; L₂）时，为<b>省力杠杆</b>（但费距离）。</li>
             <li>当动力臂小于阻力臂（L₁ &lt; L₂）时，为<b>费力杠杆</b>（但省距离）。</li>
             <li>动力臂等于阻力臂时，为<b>等臂杠杆</b>（如天平）。</li>
@@ -170,6 +170,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import MathFormula from '../../components/MathFormula.vue'
 import ParameterAnimation from '../../components/ParameterAnimation.vue'
 
 const W = 900
@@ -197,6 +198,7 @@ const leftMoment = computed(() => f1.value * l1.value)
 const rightMoment = computed(() => f2.value * l2.value)
 const netMoment = computed(() => leftMoment.value - rightMoment.value)
 const balanced = computed(() => Math.abs(netMoment.value) < 0.01)
+const balanceFormula = computed(() => `F_1L_1=${f1.value}\\times${l1.value}=${leftMoment.value.toFixed(1)}\\quad ${balanced.value ? '=' : (netMoment.value > 0 ? '>' : '<')}\\quad F_2L_2=${f2.value}\\times${l2.value}=${rightMoment.value.toFixed(1)}`)
 
 const tiltDeg = computed(() => {
   if (balanced.value) return 0
